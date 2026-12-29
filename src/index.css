@@ -1,1 +1,21 @@
 @import "tailwindcss";
+
+@theme {
+  --color-lightblue-base: #6DC2FF;
+
+  --color-grey-base: #474747;
+
+  --color-yellow-base: #FFE700;
+}
+
+/* tilt the sections with clip-path:polygon(). it starts from top
+left and goes clockwise, giving 4 points. clip-path is only available
+for CSS, so that's why it's in [].
+
+also note cqw (container query width), another length unit from CSS
+that has rare applications. it can only be used for scaling relative to the
+parent element.
+*/
+.section-tilt { 
+  @apply mt-[-50cqw] [clip-path:polygon(0_50cqw,100%_0,100%_100%,0_100%)]; 
+}
