@@ -4,17 +4,27 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "frontend:dev": "vite",
+    "backend:dev": "nodemon --watch src/Server --exec tsx src/Server/server.ts",
+    "start:dev": "concurrently --names backend,frontend -c blue,green \"pnpm run frontend:dev\" \"pnpm run backend:dev\"",
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "weather": "tsx src/Server/db/seed.ts"
   },
   "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "fastify": "^5.12.10",
+    "graphql": "^17.2.0",
+    "graphql-yoga": "^6.2.1",
+    "luxon": "^3.7.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-icons": "^5.7.0",
     "react-router-dom": "^7.18.8",
     "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -23,11 +33,16 @@
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/react-query": "^5.108.10",
     "@types/babel__core": "^7.20.5",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/luxon": "^3.7.6",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "babel-plugin-react-compiler": "^1.0.0",
+    "concurrently": "^10.1.0",
+    "nodemon": "^3.1.15",
+    "openmeteo": "^1.2.3",
     "oxlint": "^1.98.0",
     "typescript": "~7.1.2",
     "vite": "^8.4.5"

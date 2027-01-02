@@ -10,12 +10,15 @@
 
 /* tilt the sections with clip-path:polygon(). it starts from top
 left and goes clockwise, giving 4 points. clip-path is only available
-for CSS, so that's why it's in [].
+for CSS.
 
 also note cqw (container query width), another length unit from CSS
 that has rare applications. it can only be used for scaling relative to the
 parent element.
 */
-.section-tilt { 
-  @apply mt-[-50cqw] [clip-path:polygon(0_50cqw,100%_0,100%_100%,0_100%)]; 
+.section-tilt {
+  --tilt: 50cqw;
+  --temp-gap: 0rem;
+  margin-top: calc(-1 * var(--tilt));
+  clip-path: polygon(0 var(--tilt), 100% 0, 100% 100%, 0 100%);
 }
